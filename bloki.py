@@ -1,7 +1,11 @@
 import sys, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-d = Path(sys.argv[1]).resolve(); url = (d / 'index.html').as_uri()
+import threading, functools, http.server
+d = Path(sys.argv[1]).resolve()
+_h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(d))
+_srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _h); threading.Thread(target=_srv.serve_forever, daemon=True).start()
+url = 'http://127.0.0.1:%d/index.html' % _srv.server_address[1]
 MEASURE = """() => { const blocks=[...document.querySelectorAll('[data-zhivoy]')].map(e=>{ const hidden=[...e.querySelectorAll('*')].filter(x=>parseFloat(getComputedStyle(x).opacity)<0.05 && x.getBoundingClientRect().height>0).length; return {id:e.getAttribute('data-zhivoy'),gotov:e.getAttribute('data-zhivoy-gotov')==='1',h:Math.round(e.offsetHeight),text:(e.textContent||'').trim().length,hiddenKids:hidden};}); return {blocks, sw:document.documentElement.scrollWidth, cw:document.documentElement.clientWidth, errs:window.__errs||[]}; }"""
 def scroll_all(p):
     H = p.evaluate("document.documentElement.scrollHeight")
@@ -20,8 +24,7 @@ with sync_playwright() as pw:
             ctx = b.new_context(viewport={'width':1280,'height':800}, reduced_motion='reduce' if mode=='reduced-motion' else 'no-preference', java_script_enabled=mode!='без JS')
             net = []
             if mode=='без сети':
-                ctx.route('http*/**', lambda r: (net.append(r.request.url), r.abort()))
-                ctx.set_offline(True)
+                ctx.route(lambda u: u.startswith('http') and '127.0.0.1' not in u, lambda r: (net.append(r.request.url), r.abort()))
             p = ctx.new_page(); perr=[]; p.on('pageerror', lambda e: perr.append(str(e)))
             p.goto(url); p.wait_for_timeout(500)
             if mode!='без JS': scroll_all(p)

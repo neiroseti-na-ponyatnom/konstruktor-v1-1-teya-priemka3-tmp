@@ -156,9 +156,9 @@ for d in "${parts[@]}"; do
   clean="${clean:+$clean:}$d"
 done
 echo "=== Тесты разработчика test_v1_1.py (дополнительно)"
-rm -rf /tmp/dev; mkdir -p /tmp/dev/testy /tmp/dev/fixtures
+rm -rf /tmp/dev; mkdir -p /tmp/dev/testy/fixtures
 cp "$repo/testy/test_v1_1.py" /tmp/dev/testy/
-for n in vbok bez_vboka vse_bloki biblioteka_onlayn; do cp -R "$repo/$n" /tmp/dev/fixtures/; done
+for n in vbok bez_vboka vse_bloki biblioteka_onlayn; do cp -R "$repo/$n" /tmp/dev/testy/fixtures/; done
 cp -R /tmp/ref/Агент-конструктор /tmp/dev/
 (cd /tmp/dev && python3 testy/test_v1_1.py 2>&1 | tail -20); echo "test_v1_1 exit ${PIPESTATUS[0]}"
 

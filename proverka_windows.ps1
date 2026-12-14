@@ -168,7 +168,7 @@ Copy-Item -LiteralPath (Join-Path $repo 'testy\test_v1_1.py') -Destination (Join
 foreach($n in 'vbok','bez_vboka','vse_bloki','biblioteka_onlayn'){ Copy-Item -LiteralPath (Join-Path $repo $n) -Destination (Join-Path $env:TEMP "dev\$n") -Recurse -Force }
 New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP 'dev\fixtures') | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $env:TEMP 'dev') -Directory | Where-Object { $_.Name -ne 'fixtures' } | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination (Join-Path $env:TEMP 'dev\fixtures') -Force }
-New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP 'dev\testy') | Out-Null; Move-Item -LiteralPath (Join-Path $env:TEMP 'dev\test_v1_1.py') -Destination (Join-Path $env:TEMP 'dev\testy\test_v1_1.py') -Force; Copy-Item -LiteralPath $refA -Destination (Join-Path $env:TEMP 'dev\Агент-конструктор') -Recurse -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP 'dev\testy') | Out-Null; Move-Item -LiteralPath (Join-Path $env:TEMP 'dev\fixtures') -Destination (Join-Path $env:TEMP 'dev\testy\fixtures') -Force; Move-Item -LiteralPath (Join-Path $env:TEMP 'dev\test_v1_1.py') -Destination (Join-Path $env:TEMP 'dev\testy\test_v1_1.py') -Force; Copy-Item -LiteralPath $refA -Destination (Join-Path $env:TEMP 'dev\Агент-конструктор') -Recurse -Force
 $env:PYTHONIOENCODING = 'utf-8'
 & python (Join-Path $env:TEMP 'dev\testy\test_v1_1.py') 2>&1 | Out-String | Write-Output; Say "test_v1_1 exit $LASTEXITCODE"
 
