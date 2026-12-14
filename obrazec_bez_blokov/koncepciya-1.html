@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепция 1 · Типографика как графика</title>
+<style>
+@font-face{font-family:Manrope;src:url("fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Golos Text";src:url("fonts/golos_text.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#F1F0EC;--bg-alt:#E4E5DF;--surface:#FBFAF8;--text:#1D2120;--muted:#4F5854;--line:#D2D5CE;--accent:#2B4566;--accent-hover:#223854;--accent-soft:#DCE3EC;--on-accent:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Golos Text",sans-serif;font-size:18px;line-height:1.55}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;background:var(--accent);color:var(--on-accent);text-decoration:none;border-radius:4px;font-weight:600;font-size:17px}
+.top{position:absolute;z-index:5;top:26px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--muted)}
+.top b{font-family:Manrope;font-weight:700;font-size:19px;color:var(--text);margin-right:10px}
+.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+ .a1{animation:up .9s .05s both cubic-bezier(.2,.7,.2,1)} .a2{animation:up .9s .2s both cubic-bezier(.2,.7,.2,1)} .a3{animation:up .9s .38s both cubic-bezier(.2,.7,.2,1)} .a4{animation:fade 1.2s .3s both}
+}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.hero{position:relative;min-height:100vh;overflow:hidden;padding:110px 40px 40px}
+h1{margin:0;font-family:Manrope;font-weight:800;letter-spacing:-.045em;line-height:.86;position:relative;z-index:2}
+h1 .l{display:block;white-space:nowrap}h1{max-width:74vw}
+h1 .s1{font-size:clamp(40px,7.2vw,104px);letter-spacing:-.03em}
+h1 .s2{font-size:clamp(90px,17vw,240px);color:var(--accent)}
+h1 .s3{font-size:clamp(48px,10.4vw,150px);display:flex;flex-direction:column;align-items:flex-start;gap:0}
+h1 .word{background:url("img/detal_podlokotnik.webp") 50% 40%/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.ins{position:absolute;z-index:3;right:40px;top:92px;bottom:auto;width:19vw;max-width:250px;margin:0}.ins img{height:auto!important;aspect-ratio:4/5!important}
+.ins img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.ins figcaption{position:static;background:none;padding:8px 0 0;background:var(--surface);padding:10px 12px;margin:0;border-top:3px solid var(--accent)!important;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.bottom{position:absolute;z-index:4;left:40px;right:40px;bottom:34px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.bottom p{margin:0 0 10px;max-width:560px}
+.hint{font-size:14px;color:var(--muted)}
+.vert{position:absolute;left:12px;bottom:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:800px){.hero{padding:84px 20px 28px}.ins{position:static;width:46%;margin:14px 0 0 auto;height:auto}.ins figcaption{display:none}.bottom p{font-size:16px}.ins img{height:auto!important}.bottom{position:static;margin-top:20px}h1{max-width:none}.top{left:20px;right:20px;top:18px}.ins{position:static;width:58%;margin:18px 0 0 auto}.bottom{grid-template-columns:1fr;margin-top:18px}.btn{width:100%}.vert{display:none}h1 .s3{flex-wrap:wrap}}
+
+@media(max-width:800px){.hero{display:flex;flex-direction:column}.hero h1{order:1}.bottom{order:2;margin-top:18px}.ins{order:3;width:62%!important;margin-top:22px!important}.ins figcaption{display:block!important}.hint{display:none}.vert{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Дерево в деле</b>реставрация деревянной мебели · Нижний Новгород</div><div class="lbl">с 2012</div></div>
+<section class="hero">
+<span class="vert">реставрация деревянной мебели · Нижний Новгород</span>
+<h1>
+<span class="l s1 a1">Старую мебель из</span>
+<span class="l s2 a2">массива</span>
+<span class="l s3 a3"><span>рано</span> <span class="word">выбрасывать</span></span>
+</h1>
+<figure class="ins a4"><img src="img/kreslo_posle.webp" width="864" height="1152" alt="Кресло 1960-х после реставрации"><figcaption>Кресло 1960-х после реставрации: укреплён каркас, новая обивка</figcaption></figure>
+<div class="bottom a3"><div><p>Реставрирую серванты, комоды, стулья и кресла 1950–1980-х в Нижнем Новгороде. Сохраняю родное дерево и заранее называю срок и цену.</p><div class="hint">Пришлите 2–3 фото со всех сторон — отвечу с оценкой и сроком в течение дня</div></div><a class="btn" href="https://t.me/derevo_v_dele_nn">Прислать фото мебели</a></div>
+</section>
+</body></html>
