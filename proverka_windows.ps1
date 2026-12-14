@@ -74,7 +74,7 @@ Check "архив остался" (Test-Path -LiteralPath $zip) ''
 $ref = Join-Path $env:TEMP 'ref'; Remove-Item -LiteralPath $ref -Recurse -Force -ErrorAction SilentlyContinue
 Expand-Archive -LiteralPath "$repo\$zipName" -DestinationPath $ref -Force
 $refA = Join-Path $ref 'Агент-конструктор'
-function DiffDirs($a, $b){ $d = 0; Get-ChildItem -LiteralPath $a -Recurse -File -Force | ForEach-Object { $rel = $_.FullName.Substring($a.Length + 1); $o = Join-Path $b $rel; if(-not (Test-Path -LiteralPath $o) -or (Get-FileHash -LiteralPath $_.FullName).Hash -ne (Get-FileHash -LiteralPath $o).Hash){ $d++; Say "отличие: $rel" } }; return $d }
+function DiffDirs($a, $b){ $d = 0; Get-ChildItem -LiteralPath $a -Recurse -File -Force | ForEach-Object { $mk = (Split-Path $a -Leaf) + '\'; $rel = $_.FullName.Substring($_.FullName.LastIndexOf($mk) + $mk.Length); $o = Join-Path $b $rel; if(-not (Test-Path -LiteralPath $o) -or (Get-FileHash -LiteralPath $_.FullName).Hash -ne (Get-FileHash -LiteralPath $o).Hash){ $d++; Say "отличие: $rel" } }; return $d }
 $diff = DiffDirs $refA $dst
 Check "разложенная промптом папка побайтно совпадает с архивом" ($diff -eq 0) "отличий $diff"
 
@@ -168,9 +168,9 @@ Copy-Item -LiteralPath (Join-Path $repo 'testy\test_v1_1.py') -Destination (Join
 foreach($n in 'vbok','bez_vboka','vse_bloki','biblioteka_onlayn'){ Copy-Item -LiteralPath (Join-Path $repo $n) -Destination (Join-Path $env:TEMP "dev\$n") -Recurse -Force }
 New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP 'dev\fixtures') | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $env:TEMP 'dev') -Directory | Where-Object { $_.Name -ne 'fixtures' } | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination (Join-Path $env:TEMP 'dev\fixtures') -Force }
-Copy-Item -LiteralPath $refA -Destination (Join-Path $env:TEMP 'dev\Агент-конструктор') -Recurse -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $env:TEMP 'dev\testy') | Out-Null; Move-Item -LiteralPath (Join-Path $env:TEMP 'dev\test_v1_1.py') -Destination (Join-Path $env:TEMP 'dev\testy\test_v1_1.py') -Force; Copy-Item -LiteralPath $refA -Destination (Join-Path $env:TEMP 'dev\Агент-конструктор') -Recurse -Force
 $env:PYTHONIOENCODING = 'utf-8'
-& python (Join-Path $env:TEMP 'dev\test_v1_1.py') 2>&1 | Out-String | Write-Output; Say "test_v1_1 exit $LASTEXITCODE"
+& python (Join-Path $env:TEMP 'dev\testy\test_v1_1.py') 2>&1 | Out-String | Write-Output; Say "test_v1_1 exit $LASTEXITCODE"
 
 Say "=== Установщик «Установить.bat» (двойного щелчка здесь нет: запуск из cmd)"
 $IH = Join-Path $env:TEMP 'inst'; Remove-Item -LiteralPath $IH -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force -Path (Join-Path $IH 'Documents') | Out-Null

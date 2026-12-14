@@ -151,13 +151,23 @@ IFS=':' read -ra parts <<< "$PATH"
 for d in "${parts[@]}"; do
   [ -z "$d" ] && continue
   case "$(echo "$d" | tr 'A-Z' 'a-z')" in *python*|*node*) continue;; esac
+  if [ "$d" = /usr/bin ] || [ "$d" = /bin ] || [ "$d" = /usr/sbin ] || [ "$d" = /sbin ]; then clean="${clean:+$clean:}$d"; continue; fi
   [ -e "$d/python3" ] || [ -e "$d/python" ] || [ -e "$d/node" ] && continue
   clean="${clean:+$clean:}$d"
 done
+echo "=== Тесты разработчика test_v1_1.py (дополнительно)"
+rm -rf /tmp/dev; mkdir -p /tmp/dev/testy /tmp/dev/fixtures
+cp "$repo/testy/test_v1_1.py" /tmp/dev/testy/
+for n in vbok bez_vboka vse_bloki biblioteka_onlayn; do cp -R "$repo/$n" /tmp/dev/fixtures/; done
+cp -R /tmp/ref/Агент-конструктор /tmp/dev/
+(cd /tmp/dev && python3 testy/test_v1_1.py 2>&1 | tail -20); echo "test_v1_1 exit ${PIPESTATUS[0]}"
+
 echo "=== БЕЗ Python и Node"
-export PATH="$clean"
+SH="$HOME/bez_pn"; rm -rf "$SH"; mkdir -p "$SH"
+for c in python3 python node npm; do printf '#!/bin/sh\nexit 127\n' > "$SH/$c"; chmod +x "$SH/$c"; done
+export PATH="$SH:$clean"
 for c in python3 python node npm; do printf '%s -> %s\n' "$c" "$(command -v $c || echo нет)"; done
-check "Python и Node отсутствуют в PATH" '! command -v python3 && ! command -v python && ! command -v node'
+check "Python и Node не запускаются (нет или заглушка с кодом 127)" '! python3 --version >/dev/null 2>&1 && ! python --version >/dev/null 2>&1 && ! node --version >/dev/null 2>&1'
 echo "--- python3 tools/check_site.py без Python:"; python3 tools/check_site.py "$B" "$LIB" 2>&1; echo "код=$?"
 echo "--- node sloplint_agenta без Node:"; node tools/sloplint_agenta.mjs "$B" 2>&1; echo "код=$?"
 echo "--- Проверить программы без Python/Node, без ответа:"; HOME="$IH" bash "$IH/Проверить программы.command" </dev/null 2>&1 | tail -22

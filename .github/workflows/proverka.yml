@@ -23,9 +23,8 @@ jobs:
         run: bash proverka_mac.sh
       - name: Живые блоки в Chrome и WebKit (Playwright)
         run: |
-          python3 -m pip install -q playwright==1.59.0
-          python3 -m playwright install webkit
-          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; python3 bloki.py $s; done
+          python3 -m venv /tmp/pwv && /tmp/pwv/bin/pip install -q playwright==1.59.0 && /tmp/pwv/bin/python -m playwright install webkit
+          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; /tmp/pwv/bin/python bloki.py $s; done
   mac-intel:
     runs-on: macos-15-intel
     steps:
@@ -34,6 +33,5 @@ jobs:
         run: bash proverka_mac.sh
       - name: Живые блоки в Chrome и WebKit (Playwright)
         run: |
-          python3 -m pip install -q playwright==1.59.0
-          python3 -m playwright install webkit
-          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; python3 bloki.py $s; done
+          python3 -m venv /tmp/pwv && /tmp/pwv/bin/pip install -q playwright==1.59.0 && /tmp/pwv/bin/python -m playwright install webkit
+          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; /tmp/pwv/bin/python bloki.py $s; done
