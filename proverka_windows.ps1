@@ -1,4 +1,4 @@
-#requires -Version 5
+﻿#requires -Version 5
 # Независимая проверка v1.1 (Тея), Windows. Шаги промпта выполняются командами вместо нейросети.
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
